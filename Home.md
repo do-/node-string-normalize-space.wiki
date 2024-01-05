@@ -18,4 +18,6 @@ const ab = normalizeSpace (' A\r\n\t B ') // will be 'A B'
 
 # Notes
 
-Unlike numerous similar modules, this one doesn't rely on any regular expressions. 
+Unlike numerous similar modules, this one doesn't rely on any regular expressions.
+
+As mentioned before, the XPath 1.0 specification is followed, so only [4 characters](https://www.w3.org/TR/REC-xml/#NT-S) are considered "space". No effort is made to support extended Unicode space characters.
