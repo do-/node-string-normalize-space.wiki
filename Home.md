@@ -18,4 +18,4 @@ const ab = normalizeSpace (' A\r\n\t B ') // will be 'A B'
 
 # Notes
 
-Unlike in numerous similar modules, this implementation doesn't rely on any regular expressions. 
+Unlike numerous similar modules, this one doesn't rely on any regular expressions. 
