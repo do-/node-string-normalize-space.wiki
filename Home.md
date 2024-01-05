@@ -1,0 +1,1 @@
+`string-normalize-space` is a node.js module implementing one single function, `normalizeSpace` following the [definition](https://www.w3.org/TR/1999/REC-xpath-19991116/#function-normalize-space) from XPath 1.0.
