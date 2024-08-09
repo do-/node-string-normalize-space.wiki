@@ -9,12 +9,33 @@ npm install string-normalize-space
 ```
 
 # Usage
+## General purpose
 
 ```js
 const {normalizeSpace} = require ('string-normalize-space')
 
 const ab = normalizeSpace (' A\r\n\t B ') // will be 'A B'
 ```
+
+## As a `winston` log formatter
+
+```js
+const {createLogger, format: {combine, printf}, transports} = require ('winston')
+const normalizeSpaceLogFormat = require ('string-normalize-space').logform
+
+const logger = createLogger ({
+  transports: [
+    new transports.Console (),
+  ],
+  format: combine (
+    printf (info => `${info.timestamp} ${info.message} ${info.meta} ${info.universe}`), 
+    normalizeSpace ()
+  ),
+})
+
+
+```
+
 
 # Notes
 
