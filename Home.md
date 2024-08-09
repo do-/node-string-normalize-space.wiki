@@ -28,8 +28,8 @@ const logger = createLogger ({
     new transports.Console (),
   ],
   format: combine (
-    printf (info => `${info.timestamp} ${info.message} ${info.meta} ${info.universe}`), 
-    normalizeSpace ()
+    printf (info => `${info.message} ${info.meta??''} ${info.stack??''}`), // may be lots of \n
+    normalizeSpace ()                                                      // one line
   ),
 })
 
