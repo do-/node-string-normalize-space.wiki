@@ -1,6 +1,8 @@
 `string-normalize-space` is a node.js module implementing one single function, `normalizeSpace`, following the [definition](https://www.w3.org/TR/1999/REC-xpath-19991116/#function-normalize-space) from XPath 1.0.
 
-So it's basically like [String.prototype.trim()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trim), but works also inside the string.
+So it's basically like [String.prototype.trim()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trim), but also works inside the string.
+
+The [`winston`](https://github.com/winstonjs/winston) compatible log formatter is provided.
 
 # Installation
 
@@ -28,14 +30,11 @@ const logger = createLogger ({
     new transports.Console (),
   ],
   format: combine (
-    printf (info => `${info.message} ${info.meta??''} ${info.stack??''}`), // may be lots of \n
-    normalizeSpace ()                                                      // one line
+    printf (info => `${info.message} ${info.meta} ${info.stack}`), // may be lots of \n
+    normalizeSpace ()                                              // exactly one line
   ),
 })
-
-
 ```
-
 
 # Notes
 
